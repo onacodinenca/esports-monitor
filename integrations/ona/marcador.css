@@ -1,0 +1,15 @@
+/* Structural rules only. Inherit all typography, colors, buttons, links and tables from Ona. Scope to the component. */
+[data-oc-marcador]{min-width:0}
+[data-oc-marcador] .ocm-list{list-style:none;padding:0;margin:0}
+[data-oc-marcador] .ocm-match{padding-block:.65em;border-block-end:1px solid var(--ocm-divider,currentColor)}
+[data-oc-marcador] .ocm-match:last-child{border-block-end:0}
+[data-oc-marcador] .ocm-meta,[data-oc-marcador] .ocm-source{display:block;overflow-wrap:anywhere}
+[data-oc-marcador] .ocm-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.45em;padding-block:.3em}
+[data-oc-marcador] .ocm-teams>*{min-width:0;overflow-wrap:anywhere}
+[data-oc-marcador] .ocm-teams>:last-child{text-align:end}
+[data-oc-marcador] .ocm-score{white-space:nowrap;font-variant-numeric:tabular-nums}
+[data-oc-marcador] .ocm-controls:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:.45em;margin-block:.6em}
+[data-oc-marcador] .ocm-controls button,[data-oc-marcador] .ocm-controls select{font:inherit}
+[data-oc-marcador] .ocm-week{flex:1 1 auto;text-align:center}
+[data-oc-marcador] .ocm-table{max-width:100%;overflow-x:auto}
+[data-oc-marcador] .ocm-status{font-size:.875em}
