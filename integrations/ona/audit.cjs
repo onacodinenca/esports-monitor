@@ -17,6 +17,10 @@ const pages = [
         const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:45000});
         if(!response?.ok()) throw Error(name+' HTTP '+response?.status());
         await page.evaluate(()=>Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,5000))]));
+        const blocked=await page.evaluate(()=>/one moment, please|just a moment|attention required|access denied/i.test(document.title)||/please wait while your request is being verified|checking your browser|verify you are human/i.test(document.body?.innerText||''));
+        if(blocked) throw Error(name+' '+device+': verificació anti-bot; cal una captura des d’un navegador amb accés normal.');
+        const hasContent=await page.locator('a[href],h1,h2,h3').count();
+        if(hasContent<3) throw Error(name+' '+device+': contingut editorial insuficient; auditoria no vàlida.');
         await page.screenshot({path:'visual-audit/'+name+'-'+device+'.png',fullPage:true,animations:'disabled'});
         const audit=await page.evaluate(()=>{
           const keys=['fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','color','backgroundColor','borderColor','borderWidth','borderRadius','marginTop','marginBottom','paddingTop','paddingRight','paddingBottom','paddingLeft','gap','display','maxWidth','width','textDecorationLine'];
