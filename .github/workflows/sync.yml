@@ -1,0 +1,52 @@
+name: Sincronització esportiva
+on:
+  workflow_dispatch:
+  # Activa el cron quan les fonts i Pages estiguin verificades.
+  # schedule:
+  #   - cron: '17 */12 * * 1-4'
+  #   - cron: '17 */3 * * 5'
+  #   - cron: '17,47 * * * 6,0'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: marcador-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - name: Actualitza dades
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python monitor.py
+      - name: Conserva historial i incidències
+        run: |
+          git config user.name 'ona-esports[bot]'
+          git config user.email 'ona-esports[bot]@users.noreply.github.com'
+          git add data/state.json public/api/v1/matches.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Actualització automàtica del marcador'
+            git push
+          fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: sync
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publica marcador
+        id: deployment
+        uses: actions/deploy-pages@v4
