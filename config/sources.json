@@ -1,0 +1,34 @@
+{
+  "timezone": "Europe/Madrid",
+  "late_hours": 6,
+  "failure_threshold": 3,
+  "sources": [
+    {
+      "id": "rebot",
+      "sport": "Bàsquet",
+      "name": "El Rebot",
+      "reference": "https://rebot.cat/club/208",
+      "enabled": false,
+      "endpoint": "",
+      "format": "normalized-json"
+    },
+    {
+      "id": "hoqueihub",
+      "sport": "Hoquei",
+      "name": "HoqueiHub",
+      "reference": "https://hoqueihub.cat/club/1-sant-feliu-codines-c-h-p",
+      "enabled": false,
+      "endpoint": "",
+      "format": "normalized-json"
+    },
+    {
+      "id": "wanafutbol",
+      "sport": "Futbol",
+      "name": "WanaFutbol",
+      "reference": "https://wanafutbol.com/equipo/cf-sant-feliu-de-codines-tercera-catalana-a",
+      "enabled": false,
+      "endpoint": "",
+      "format": "normalized-json"
+    }
+  ]
+}
