@@ -13,3 +13,9 @@
 [data-oc-marcador] .ocm-week{flex:1 1 auto;text-align:center}
 [data-oc-marcador] .ocm-table{max-width:100%;overflow-x:auto}
 [data-oc-marcador] .ocm-status{font-size:.875em}
+
+/* Ticker: the existing CMS block provides the corporate green background and typography. */
+[data-oc-marcador][data-mode="ticker"]{display:flex;align-items:center;gap:.6em;min-width:0}
+[data-oc-marcador][data-mode="ticker"] .ocm-ticker-text{flex:1;min-width:0;white-space:nowrap;overflow-x:auto;scrollbar-width:thin}
+[data-oc-marcador][data-mode="ticker"] a{color:inherit;text-decoration:underline;white-space:nowrap}
+@media(max-width:480px){[data-oc-marcador][data-mode="ticker"]{flex-wrap:wrap}[data-oc-marcador][data-mode="ticker"] .ocm-ticker-text{flex-basis:100%;order:3}}
