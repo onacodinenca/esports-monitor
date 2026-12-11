@@ -33,6 +33,19 @@
       if(data.schema_version!==1||!Array.isArray(data.matches)||!Array.isArray(data.standings))throw Error('Format inesperat');
     }catch{message.textContent='El marcador no està disponible temporalment.';return}
     const matches=data.matches.filter(m=>m&&typeof m.home==='string'&&typeof m.away==='string'&&Number.isFinite(Date.parse(m.start_at))&&['scheduled','final','postponed','cancelled'].includes(m.status)&&(m.status!=='final'||[m.home_score,m.away_score].every(x=>Number.isInteger(x)&&x>=0)));
+    if(root.dataset.mode==='ticker'){
+      const week=monday(day(Date.now()));
+      let rows=matches.filter(m=>m.senior&&m.status==='final'&&monday(day(m.start_at))===week);
+      if(!rows.length)rows=matches.filter(m=>m.senior&&m.status==='final'&&monday(day(m.start_at))===shift(week,-7));
+      rows.sort((a,b)=>a.start_at.localeCompare(b.start_at));
+      const label=e('strong','Resultats de la jornada:');
+      const list=e('span',null,'ocm-ticker-text');
+      list.textContent=rows.length?rows.map(m=>m.sport+': '+m.home+' '+score(m)+' '+m.away).join('  ·  '):'Encara no hi ha resultats disponibles.';
+      list.tabIndex=0;
+      root.replaceChildren(label,list);
+      if(root.dataset.more){const a=e('a','Tots els resultats →');a.href=root.dataset.more;root.append(a)}
+      return;
+    }
     let week=monday(day(Date.now())),tab='resultats',sport='';
     const sports=[...new Set([...matches,...data.standings].map(x=>x.sport).filter(Boolean))].sort();
     const label=e('label','Esport '),select=e('select');
