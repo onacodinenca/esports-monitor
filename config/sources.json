@@ -16,7 +16,7 @@
       "id": "hoqueihub",
       "sport": "Hoquei",
       "name": "HoqueiHub",
-      "reference": "https://hoqueihub.cat/club/1-sant-feliu-codines-c-h-p",
+      "reference": "https://hoqueihub.cat/club/1-chp-sant-feliu-c",
       "enabled": false,
       "endpoint": "",
       "format": "normalized-json"
