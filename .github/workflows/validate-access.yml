@@ -1,0 +1,25 @@
+name: Validació d'accessos
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Comprova HTTP HEAD de pàgines públiques
+        shell: bash
+        run: |
+          echo '### Prova puntual de connectivitat (no valida permisos ni API)' >> "$GITHUB_STEP_SUMMARY"
+          probe() {
+            local name="$1" url="$2" result rc=0
+            result=$(curl --head --silent --show-error --location --max-redirs 3 --connect-timeout 8 --max-time 20 --user-agent 'OnaCodinenca-Marcador/0.1 (connectivity-check)' --output /dev/null --write-out 'HTTP %{http_code}; %{content_type}; %{time_total}s' "$url" 2>&1) || rc=$?
+            printf '%s: %s (curl %s)\n' "$name" "$result" "$rc"
+            printf '\n- **%s**: %s (curl %s)\n' "$name" "$result" "$rc" >> "$GITHUB_STEP_SUMMARY"
+          }
+          probe 'El Rebot' 'https://rebot.cat/club/208'
+          probe 'HoqueiHub' 'https://hoqueihub.cat/club/1-chp-sant-feliu-c'
+          probe 'WanaFutbol' 'https://wanafutbol.com/equipo/cf-sant-feliu-de-codines-tercera-catalana-a'
+          probe 'Calendaris.cat' 'https://calendaris.cat/fcbq/'
+          echo 'No s’han recollit resultats ni enviat avisos.' >> "$GITHUB_STEP_SUMMARY"
