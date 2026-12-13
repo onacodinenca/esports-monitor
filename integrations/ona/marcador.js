@@ -16,8 +16,8 @@
     const row=e('li',null,'ocm-match');
     const meta=e('small',m.sport+' · '+m.competition,'ocm-meta');
     const teams=e('div',null,'ocm-teams');
-    teams.append(e(m.local_side==='home'?'strong':'span',m.home),e('strong',m.status==='final'?score(m):timeFmt.format(new Date(m.start_at)),'ocm-score'),e(m.local_side==='away'?'strong':'span',m.away));
-    const details=e('small',dateFmt.format(new Date(m.start_at))+' · '+(statusLabel[m.status]||'Pendent'),'ocm-meta');
+    teams.append(e((m.local_side==='home'||m.team_labels?.home)?'strong':'span',m.home),e('strong',m.status==='final'?score(m):timeFmt.format(new Date(m.start_at)),'ocm-score'),e((m.local_side==='away'||m.team_labels?.away)?'strong':'span',m.away));
+    const details=e('small',dateFmt.format(new Date(m.start_at))+' · '+(statusLabel[m.status]||'Pendent')+(m.venue?' · '+m.venue:''),'ocm-meta');
     row.append(meta,teams,details,source(m));return row;
   };
   async function mount(root){
@@ -65,7 +65,7 @@
       }else if(tab==='classificacions'){
         const table=e('table'),caption=e('caption','Classificacions dels equips codinencs'),head=e('thead'),tr=e('tr'),tb=e('tbody');
         for(const t of ['Equip','Competició','Pos.','PJ','Pts.']){const th=e('th',t);th.scope='col';tr.append(th)}head.append(tr);table.append(caption,head,tb);
-        for(const m of data.standings.filter(m=>!sport||m.sport===sport).sort((a,b)=>a.competition.localeCompare(b.competition)||a.rank-b.rank)){const r=e('tr');for(const t of [m.team,m.competition,m.rank,m.played,m.points])r.append(e('td',t));tb.append(r)}
+        for(const m of data.standings.filter(m=>!sport||m.sport===sport).sort((a,b)=>a.competition.localeCompare(b.competition)||a.rank-b.rank)){const r=e('tr');for(const t of [m.team,m.competition,m.rank,m.played??'—',m.points])r.append(e('td',t));tb.append(r)}
         if(tb.children.length){const wrap=e('div',null,'ocm-table');wrap.append(table);body.append(wrap)}
       }else{
         rows=rows.filter(m=>tab==='resultats'?m.status==='final':m.status!=='final');rows.sort((a,b)=>a.start_at.localeCompare(b.start_at));
