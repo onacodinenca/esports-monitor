@@ -43,28 +43,35 @@ def match(row, source):
     if side not in ('home','away'): raise ValueError('Falta identificar equip codinenc')
     ref=row.get('source_url') or source.get('reference') or ''
     if ref and not url_ok(ref): raise ValueError('URL de font invàlida')
-    return {'id':ident,'sport':sport,'club':clean_text(row['club'],'Club'),'competition':clean_text(row['competition'],'Competició'),'home':clean_text(row['home'],'Local'),'away':clean_text(row['away'],'Visitant'),'local_side':side,'senior':row.get('senior') is True,'start_at':now_iso(start),'expected_end_at':now_iso(end),'status':status,'home_score':scores[0],'away_score':scores[1],'source':source['id'],'source_name':source['name'],'source_url':ref}
+    return {'id':ident,'sport':sport,'club':clean_text(row['club'],'Club'),'competition':clean_text(row['competition'],'Competició'),'home':clean_text(row['home'],'Local'),'away':clean_text(row['away'],'Visitant'),'local_side':side,'senior':row.get('senior') is True,'start_at':now_iso(start),'expected_end_at':now_iso(end),'status':status,'home_score':scores[0],'away_score':scores[1],'source':source['id'],'source_name':source['name'],'source_url':ref,
+            'venue':clean_text(row['venue'],'Pavelló') if row.get('venue') else None,
+            'group':row.get('group') or None,'matchday':row.get('matchday'),
+            'local_team_ids':row.get('local_team_ids',[]),'team_labels':row.get('team_labels',{})}
 
 def standing(row,source):
     if not isinstance(row,dict): raise ValueError('Classificació invàlida')
     ident=row.get('id'); sport=row.get('sport',source.get('sport'))
     if not isinstance(ident,str) or not ID.fullmatch(ident) or sport not in SPORTS or (source.get('sport') and sport!=source['sport']): raise ValueError('Classificació: ID/esport')
-    rank=row['rank']; played=row['played']; points=row['points']
-    if type(rank) is not int or rank<1 or type(played) is not int or played<0 or type(points) is not int: raise ValueError('Classificació: valors')
+    rank=row['rank']; played=row.get('played'); points=row['points']
+    if type(rank) is not int or rank<1 or (played is not None and (type(played) is not int or played<0)) or type(points) is not int: raise ValueError('Classificació: valors')
     ref=row.get('source_url') or source.get('reference') or ''
     if ref and not url_ok(ref): raise ValueError('URL invàlida')
-    return {'id':ident,'sport':sport,'team':clean_text(row['team'],'Equip'),'competition':clean_text(row['competition'],'Competició'),'rank':rank,'played':played,'points':points,'source_name':source['name'],'source_url':ref,'source':source['id']}
+    return {'id':ident,'sport':sport,'team':clean_text(row['team'],'Equip'),'competition':clean_text(row['competition'],'Competició'),'rank':rank,'played':played,'points':points,'source_name':source['name'],'source_url':ref,'source':source['id'],'group':row.get('group') or None}
 
 def fetch(source):
     # Only use a negotiated endpoint. No scraping or bypass of restrictions.
     endpoint=source.get('endpoint','')
-    if not url_ok(endpoint) or source.get('format')!='normalized-json': raise ValueError('Endpoint JSON autoritzat no configurat')
+    if not url_ok(endpoint) or source.get('format') not in ('normalized-json','hoqueihub-v1'): raise ValueError('Endpoint JSON autoritzat no configurat')
     req=Request(endpoint,headers={'User-Agent':'OnaCodinenca-Marcador/0.1','Accept':'application/json'})
     with urlopen(req,timeout=20) as res:
         if not url_ok(res.geturl()): raise ValueError('Redirecció no HTTPS')
-        raw=res.read(2_000_001)
-    if len(raw)>2_000_000: raise ValueError('Resposta massa gran')
+        limit=8_000_000 if source.get('format')=='hoqueihub-v1' else 2_000_000
+        raw=res.read(limit+1)
+    if len(raw)>limit: raise ValueError('Resposta massa gran')
     obj=json.loads(raw)
+    if source.get('format')=='hoqueihub-v1':
+        from integrations.hoqueihub.adapter import normalize
+        obj=normalize(obj,source)
     if not isinstance(obj,dict) or not isinstance(obj.get('matches'),list) or not isinstance(obj.get('standings',[]),list): raise ValueError('Format de resposta inesperat')
     return obj
 
@@ -102,6 +109,7 @@ def sync(root=ROOT, now=None, network=True, notify=True):
                     if tables[key]['source']==sid: del tables[key]
                 for row in st: tables[f'{sid}:{row["id"]}']=row
             h.update(status='ok',failures=0,last_success=now_iso(now))
+            if 'diagnostics' in payload: h['diagnostics']=payload['diagnostics']
         except Exception as e:
             h.update(status='error',failures=h.get('failures',0)+1)
             print(f'{sid}: {type(e).__name__}',file=sys.stderr)
