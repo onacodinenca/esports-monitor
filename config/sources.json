@@ -15,11 +15,38 @@
     {
       "id": "hoqueihub",
       "sport": "Hoquei",
-      "name": "HoqueiHub",
+      "name": "Dades de la FECAPA a través d'HoqueiHub",
       "reference": "https://hoqueihub.cat/club/1-chp-sant-feliu-c",
       "enabled": false,
-      "endpoint": "",
-      "format": "normalized-json"
+      "endpoint": "https://hoqueihub.cat/api/public/v1/matches?teams=24377,24341,25323,25350,26660,26080,26141,26061,26046,25643,25575,25562,25431,25834,25833",
+      "format": "hoqueihub-v1",
+      "season": "2026/27",
+      "team_labels": {
+        "24341": "Primera Catalana Masculina",
+        "24377": "Primera Catalana Femenina",
+        "25323": "Segona Catalana Femenina",
+        "25350": "Tercera Catalana Masculina",
+        "25431": "Júnior",
+        "25562": "Juvenil B",
+        "25575": "Juvenil A",
+        "25643": "Aleví",
+        "25833": "Fem17 B",
+        "25834": "Fem17 A",
+        "26046": "Benjamí B",
+        "26061": "Benjamí A",
+        "26080": "Prebenjamí A",
+        "26141": "Prebenjamí B",
+        "26660": "Lliga Catalana de Veterans"
+      },
+      "senior_team_ids": [
+        24341,
+        24377,
+        25323,
+        25350
+      ],
+      "access": "Public read-only JSON; direct permission from provider (2026-12-13); no key; server-side",
+      "weekend_interval_minutes": 10,
+      "seasonal_ids": true
     },
     {
       "id": "wanafutbol",
