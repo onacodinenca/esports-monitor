@@ -17,7 +17,7 @@
       "sport": "Hoquei",
       "name": "Dades de la FECAPA a través d'HoqueiHub",
       "reference": "https://hoqueihub.cat/club/1-chp-sant-feliu-c",
-      "enabled": false,
+      "enabled": true,
       "endpoint": "https://hoqueihub.cat/api/public/v1/matches?teams=24377,24341,25323,25350,26660,26080,26141,26061,26046,25643,25575,25562,25431,25834,25833",
       "format": "hoqueihub-v1",
       "season": "2026/27",
