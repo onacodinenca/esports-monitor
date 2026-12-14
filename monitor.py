@@ -161,7 +161,7 @@ def sync(root=ROOT, now=None, network=True, notify=True):
     stored.update(overrides)
     late_by_source={s['id']:s.get('late_hours',cfg['late_hours']) for s in cfg['sources']}
     for ident,m in stored.items():
-        if m['status']=='scheduled' and now>dt(m['expected_end_at'])+timedelta(hours=late_by_source.get(m['source'],cfg['late_hours']))): issue('late:'+ident,f"Resultat pendent: {m['home']} – {m['away']} ({m['competition']}).")
+        if m['status']=='scheduled' and now>dt(m['expected_end_at'])+timedelta(hours=late_by_source.get(m['source'],cfg['late_hours'])): issue('late:'+ident,f"Resultat pendent: {m['home']} – {m['away']} ({m['competition']}).")
     state['incidents']=incidents; state['last_run']=now_iso(now)
     for key, item in incidents.items():
         if notify and not item['sent']:
