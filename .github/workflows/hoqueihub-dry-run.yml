@@ -1,4 +1,4 @@
-name: Prova integral HoqueiHub
+name: Prova integral HoqueiHub (partits i classificacions)
 on:
   workflow_dispatch:
   push:
