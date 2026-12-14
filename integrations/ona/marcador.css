@@ -19,3 +19,8 @@
 [data-oc-marcador][data-mode="ticker"] .ocm-ticker-text{flex:1;min-width:0;white-space:nowrap;overflow-x:auto;scrollbar-width:thin}
 [data-oc-marcador][data-mode="ticker"] a{color:inherit;text-decoration:underline;white-space:nowrap}
 @media(max-width:480px){[data-oc-marcador][data-mode="ticker"]{flex-wrap:wrap}[data-oc-marcador][data-mode="ticker"] .ocm-ticker-text{flex-basis:100%;order:3}}
+
+[data-oc-marcador] details{margin-block:.75em}
+[data-oc-marcador] summary{cursor:pointer;font-weight:600}
+[data-oc-marcador] .ocm-local{font-weight:700}
+[data-oc-marcador] .ocm-table td,[data-oc-marcador] .ocm-table th{white-space:nowrap}
