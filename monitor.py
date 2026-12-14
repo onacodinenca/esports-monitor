@@ -45,7 +45,7 @@ def match(row, source):
     if ref and not url_ok(ref): raise ValueError('URL de font invàlida')
     return {'id':ident,'sport':sport,'club':clean_text(row['club'],'Club'),'competition':clean_text(row['competition'],'Competició'),'home':clean_text(row['home'],'Local'),'away':clean_text(row['away'],'Visitant'),'local_side':side,'senior':row.get('senior') is True,'start_at':now_iso(start),'expected_end_at':now_iso(end),'status':status,'home_score':scores[0],'away_score':scores[1],'source':source['id'],'source_name':source['name'],'source_url':ref,
             'venue':clean_text(row['venue'],'Pavelló') if row.get('venue') else None,
-            'group':row.get('group') or None,'matchday':row.get('matchday'),
+            'group':row.get('group') or None,'group_id':row.get('group_id'),'matchday':row.get('matchday'),
             'local_team_ids':row.get('local_team_ids',[]),'team_labels':row.get('team_labels',{})}
 
 def standing(row,source):
@@ -138,8 +138,9 @@ def sync(root=ROOT, now=None, network=True, notify=True):
         if key.startswith('conflict:') and key[9:] not in overrides and key not in incidents:
             issue(key,old['message'])
     stored.update(overrides)
+    late_by_source={s['id']:s.get('late_hours',cfg['late_hours']) for s in cfg['sources']}
     for ident,m in stored.items():
-        if m['status']=='scheduled' and now>dt(m['expected_end_at'])+timedelta(hours=cfg['late_hours']): issue('late:'+ident,f"Resultat pendent: {m['home']} – {m['away']} ({m['competition']}).")
+        if m['status']=='scheduled' and now>dt(m['expected_end_at'])+timedelta(hours=late_by_source.get(m['source'],cfg['late_hours']))): issue('late:'+ident,f"Resultat pendent: {m['home']} – {m['away']} ({m['competition']}).")
     state['incidents']=incidents; state['last_run']=now_iso(now)
     for key, item in incidents.items():
         if notify and not item['sent']:
