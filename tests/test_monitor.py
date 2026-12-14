@@ -9,6 +9,7 @@ class MonitorTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)
         for f in ('config','data'): shutil.copytree(ROOT/f,self.root/f)
+        self.enable()
         write(self.root/'data/state.json',{'matches':{},'incidents':{},'health':{},'standings':{}})
         write(self.root/'data/manual.json',[]);write(self.root/'data/overrides.json',[])
     def tearDown(self): self.tmp.cleanup()
