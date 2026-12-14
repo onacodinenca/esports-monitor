@@ -46,7 +46,11 @@
       ],
       "access": "Public read-only JSON; direct permission from provider (2026-12-13); no key; server-side",
       "weekend_interval_minutes": 10,
-      "seasonal_ids": true
+      "seasonal_ids": true,
+      "standings_endpoint": "https://hoqueihub.cat/api/public/v1/standings?teams=24377,24341,25323,25350,26660,26080,26141,26061,26046,25643,25575,25562,25431,25834,25833",
+      "full_standings_enabled": false,
+      "late_hours": 24,
+      "upstream_note": "FECAPA limita temporalment les consultes; alguns resultats poden arribar hores tard (avís del 14/12/2026)."
     },
     {
       "id": "wanafutbol",
