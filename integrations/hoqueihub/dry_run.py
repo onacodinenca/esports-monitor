@@ -5,7 +5,10 @@ from collections import Counter
 from unittest.mock import patch
 import monitor
 source=next(x for x in monitor.read(monitor.ROOT/"config/sources.json")["sources"] if x["id"]=="hoqueihub")
+source["full_standings_enabled"]=True
 payload=monitor.fetch(source)
+assert not payload.get("standings_error"),payload.get("standings_error")
+assert payload.get("group_standings"),"Cap classificació completa"
 print("DIAGNÒSTIC",json.dumps(payload["diagnostics"],ensure_ascii=False))
 with tempfile.TemporaryDirectory() as tmp:
     root=Path(tmp)
@@ -21,7 +24,7 @@ with tempfile.TemporaryDirectory() as tmp:
     assert state["health"]["hoqueihub"]["status"]=="ok",state["health"]
     out=monitor.read(root/"public/api/v1/matches.json")
     assert out["matches"] and len({m["id"] for m in out["matches"]})==len(out["matches"])
-    print("VALIDACIÓ COMPLETA",json.dumps({"partits":len(out["matches"]),"estats":dict(Counter(m["status"] for m in out["matches"])),"classificacions":len(out["standings"]),"incidencies":len(state["incidents"]),"equips_amb_partits":len({tid for m in out["matches"] for tid in m["local_team_ids"]})},ensure_ascii=False))
+    print("VALIDACIÓ COMPLETA",json.dumps({"partits":len(out["matches"]),"estats":dict(Counter(m["status"] for m in out["matches"])),"classificacions":len(out["standings"]),"grups_complets":len(out["group_standings"]),"files_classificacio":sum(len(g["rows"]) for g in out["group_standings"]),"incidencies":len(state["incidents"]),"equips_amb_partits":len({tid for m in out["matches"] for tid in m["local_team_ids"]})},ensure_ascii=False))
     for m in out["matches"]:
         if m["start_at"][:10] in ("2026-12-12","2026-12-13"):
             print(m["start_at"],m["home"],m["home_score"],"-",m["away_score"],m["away"],m["status"])
