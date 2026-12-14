@@ -20,6 +20,14 @@
     const details=e('small',dateFmt.format(new Date(m.start_at))+' · '+(statusLabel[m.status]||'Pendent')+(m.venue?' · '+m.venue:''),'ocm-meta');
     row.append(meta,teams,details,source(m));return row;
   };
+  function fullTables(data,sport,body){
+    for(const g of (data.group_standings||[]).filter(g=>!sport||sport===g.sport)){
+      const details=e('details'), summary=e('summary',g.group||g.competition), wrap=e('div',null,'ocm-table'), table=e('table'), head=e('thead'), tr=e('tr'), tb=e('tbody');
+      details.append(summary);for(const label of ['Pos.','Equip','PJ','PG','PE','PP','GF','GC','DG','Pts.']){const th=e('th',label);th.scope='col';tr.append(th)}head.append(tr);table.append(head,tb);
+      for(const row of g.rows){const r=e('tr');if(row.is_local)r.className='ocm-local';for(const val of [row.position,row.team,row.played,row.won,row.drawn,row.lost,row.goals_for,row.goals_against,row.goal_difference,row.points])r.append(e('td',val));tb.append(r)}
+      wrap.append(table);details.append(wrap,source(g));body.append(details)
+    }
+  }
   async function mount(root){
     const compact=root.dataset.mode==='compact', url=root.dataset.api;
     const tools=e('div',null,'ocm-controls'), message=e('p',null,'ocm-status'), body=e('div',null,'ocm-results');
@@ -67,6 +75,7 @@
         for(const t of ['Equip','Competició','Pos.','PJ','Pts.']){const th=e('th',t);th.scope='col';tr.append(th)}head.append(tr);table.append(caption,head,tb);
         for(const m of data.standings.filter(m=>!sport||m.sport===sport).sort((a,b)=>a.competition.localeCompare(b.competition)||a.rank-b.rank)){const r=e('tr');for(const t of [m.team,m.competition,m.rank,m.played??'—',m.points])r.append(e('td',t));tb.append(r)}
         if(tb.children.length){const wrap=e('div',null,'ocm-table');wrap.append(table);body.append(wrap)}
+        fullTables(data,sport,body);
       }else{
         rows=rows.filter(m=>tab==='resultats'?m.status==='final':m.status!=='final');rows.sort((a,b)=>a.start_at.localeCompare(b.start_at));
       }
