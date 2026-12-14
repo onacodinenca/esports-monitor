@@ -38,13 +38,13 @@ def normalize(payload, source):
             scores=(m.get("home_score"),m.get("away_score"))
             if status=="final" and any(type(x) is not int or x<0 for x in scores): raise ValueError("Resultat jugat sense marcador vàlid")
             if status!="final" and any(x is not None for x in scores): raise ValueError("Resultat no definitiu amb marcador")
-            row={"id":ident,"sport":"Hoquei","club":"CHP Sant Feliu","competition":m["competition"].strip(),"group":m.get("group") or "",
+            row={"id":ident,"sport":"Hoquei","club":"CHP Sant Feliu","competition":m["competition"].strip(),"group":m.get("group") or "","group_id":m.get("group_id"),
                  "home":m["home"],"away":m["away"],"local_side":side,"local_team_ids":[tid],"senior":tid in source["senior_team_ids"],
                  "start_at":start.isoformat(),"status":status,"home_score":scores[0],"away_score":scores[1],"source_url":m["url"],
                  "venue":m.get("venue"),"matchday":m.get("matchday"),"team_labels":{side:label}}
             if ident in records:
                 prev=records[ident]
-                for k in ("home","away","start_at","status","home_score","away_score","competition"):
+                for k in ("home","away","start_at","status","home_score","away_score","competition","group_id"):
                     if prev[k]!=row[k]: raise ValueError("Partit duplicat contradictori: "+ident)
                 if side in prev["team_labels"]: raise ValueError("Equip duplicat: "+ident)
                 prev["team_labels"][side]=label; prev["local_team_ids"].append(tid); prev["senior"]|=row["senior"]
