@@ -56,7 +56,7 @@ def standing(row,source):
     if type(rank) is not int or rank<1 or (played is not None and (type(played) is not int or played<0)) or type(points) is not int: raise ValueError('Classificació: valors')
     ref=row.get('source_url') or source.get('reference') or ''
     if ref and not url_ok(ref): raise ValueError('URL invàlida')
-    return {'id':ident,'sport':sport,'team':clean_text(row['team'],'Equip'),'competition':clean_text(row['competition'],'Competició'),'rank':rank,'played':played,'points':points,'source_name':source['name'],'source_url':ref,'source':source['id'],'group':row.get('group') or None}
+    return {'id':ident,'sport':sport,'team':clean_text(row['team'],'Equip'),'competition':clean_text(row['competition'],'Competició'),'rank':rank,'played':played,'points':points,'source_name':source['name'],'source_url':ref,'source':source['id'],'group':row.get('group') or None,'group_id':row.get('group_id')}
 
 def fetch(source):
     # Only use a negotiated endpoint. No scraping or bypass of restrictions.
@@ -72,6 +72,18 @@ def fetch(source):
     if source.get('format')=='hoqueihub-v1':
         from integrations.hoqueihub.adapter import normalize
         obj=normalize(obj,source)
+        if source.get('full_standings_enabled'):
+            try:
+                from integrations.hoqueihub.standings import normalize_standings
+                endpoint=source['standings_endpoint']
+                if not url_ok(endpoint): raise ValueError('URL de classificacions invàlida')
+                with urlopen(Request(endpoint,headers={'User-Agent':'OnaCodinenca-Marcador/0.1','Accept':'application/json'}),timeout=20) as res:
+                    if not url_ok(res.geturl()): raise ValueError('Redirecció no HTTPS')
+                    raw=res.read(8_000_001)
+                if len(raw)>8_000_000: raise ValueError('Resposta massa gran')
+                obj.update(normalize_standings(json.loads(raw),source))
+            except Exception as exc:
+                obj['standings_error']=type(exc).__name__
     if not isinstance(obj,dict) or not isinstance(obj.get('matches'),list) or not isinstance(obj.get('standings',[]),list): raise ValueError('Format de resposta inesperat')
     return obj
 
@@ -92,6 +104,7 @@ def sync(root=ROOT, now=None, network=True, notify=True):
         incidents[key]={'message':message,'opened_at':prior.get('opened_at',now_iso(now)),'sent':prior.get('sent',False)}
     # Retain previously observed fixtures: a short rolling source feed must not erase history.
     stored=state.setdefault('matches',{})
+    groups=state.setdefault('group_standings',{})
     for source in cfg['sources']:
         sid=source['id']; h=health.setdefault(sid,{'failures':0})
         if not source['enabled']:
@@ -104,10 +117,18 @@ def sync(root=ROOT, now=None, network=True, notify=True):
             if len({x['id'] for x in rows})!=len(rows): raise ValueError('IDs duplicats')
             if not rows and not payload.get('empty_ok',False): raise ValueError('Resposta buida no confirmada')
             for row in rows: candidates.setdefault(row['id'],[]).append(row)
-            if 'standings' in payload:
+            if 'standings' in payload and not (payload.get('standings_error') and any(v['source']==sid for v in tables.values())):
                 for key in list(tables):
                     if tables[key]['source']==sid: del tables[key]
                 for row in st: tables[f'{sid}:{row["id"]}']=row
+            if 'group_standings' in payload:
+                for key in list(groups):
+                    if groups[key]['source']==sid: del groups[key]
+                for group in payload['group_standings']: groups[group['id']]=group
+                h.update(standings_failures=0,standings_last_success=now_iso(now))
+            elif payload.get('standings_error'):
+                h['standings_failures']=h.get('standings_failures',0)+1
+                if h['standings_failures']>=cfg['failure_threshold']: issue('standings:'+sid,f"{source['name']}: classificacions no actualitzades.")
             h.update(status='ok',failures=0,last_success=now_iso(now))
             if 'diagnostics' in payload: h['diagnostics']=payload['diagnostics']
         except Exception as e:
@@ -153,7 +174,7 @@ def export(root,state,now):
     # Only public, validated data; no internal logs, tokens, incident keys or demo records.
     conflicts={k[9:] for k in state['incidents'] if k.startswith('conflict:')}
     rows=sorted((m for m in state['matches'].values() if m['id'] not in conflicts), key=lambda x:x['start_at'])
-    payload={'schema_version':1,'generated_at':now_iso(now),'timezone':'Europe/Madrid','matches':rows,'standings':list(state['standings'].values()),'source_updates':{k:v.get('last_success') for k,v in state['health'].items() if v.get('last_success')}}
+    payload={'schema_version':1,'generated_at':now_iso(now),'timezone':'Europe/Madrid','matches':rows,'standings':list(state['standings'].values()),'group_standings':list(state.get('group_standings',{}).values()),'source_updates':{k:v.get('last_success') for k,v in state['health'].items() if v.get('last_success')}}
     write(root/'public/api/v1/matches.json',payload)
     return payload
 
