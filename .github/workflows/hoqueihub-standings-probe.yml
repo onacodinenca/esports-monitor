@@ -1,0 +1,20 @@
+name: Validació classificacions HoqueiHub
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/hoqueihub-standings-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 integrations/hoqueihub/probe.py --standings
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hoqueihub-standings-schema
+          path: hoqueihub-standings-schema.json
+          retention-days: 7
