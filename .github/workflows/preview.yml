@@ -1,0 +1,61 @@
+name: Publica previsualització
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/preview.yml'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: marcador-sync
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - name: Recupera dades reals sense avisos
+        run: python monitor.py --no-alerts
+      - name: Valida la previsualització
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('public/api/v1/matches.json')
+          d=json.loads(p.read_text())
+          s=json.loads(Path('data/state.json').read_text())
+          assert s['health']['hoqueihub']['status']=='ok'
+          assert not s['health']['hoqueihub'].get('standings_failures',0)
+          assert d['matches'] and d['group_standings']
+          assert len({t for m in d['matches'] for t in m['local_team_ids']})==15
+          print(f"{len(d['matches'])} partits; {len(d['group_standings'])} classificacions completes")
+          p=Path('public/index.html')
+          p.write_text(p.read_text().replace('Tot l’esport de Sant Feliu, en un sol lloc.', 'Versió preliminar · Actualment amb dades d’hoquei. La resta d’esports s’hi incorporaran progressivament.'))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marcador-preview
+          path: public
+          retention-days: 7
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - name: Publica previsualització
+        id: deployment
+        uses: actions/deploy-pages@v4
