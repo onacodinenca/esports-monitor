@@ -1,11 +1,14 @@
 name: Sincronització esportiva
 on:
   workflow_dispatch:
-  # Activa el cron quan les fonts i Pages estiguin verificades.
-  # schedule:
-  #   - cron: '17 */12 * * 1-4'
-  #   - cron: '17 */3 * * 5'
-  #   - cron: '17,47 * * * 6,0'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync.yml'
+  schedule:
+    - cron: '17 6,17 * * 1-4'
+    - cron: '17 6,9,12,15,18,21 * * 5'
+    - cron: '17,47 7-21 * * 0,6'
 permissions:
   contents: write
   pages: write
@@ -15,23 +18,35 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -v
-      - name: Actualitza dades
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python monitor.py
-      - name: Conserva historial i incidències
+      - name: Actualitza dades autoritzades
+        run: python monitor.py --no-alerts
+      - name: Valida la publicació i genera el contracte de l'app
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          s=json.loads(Path('data/state.json').read_text())
+          p=json.loads(Path('public/api/v1/matches.json').read_text())
+          assert p['matches'] and all(m['source']=='hoqueihub' and not m.get('internal_only') for m in p['matches'])
+          assert all(t['source']=='hoqueihub' for t in p['standings'])
+          assert all(t['source']=='hoqueihub' for t in p['group_standings'])
+          assert p['group_standings']
+          assert s['health']['hoqueihub'].get('last_success')
+          PY
+          python notifications.py
+      - name: Conserva historial, incidències i esdeveniments
         run: |
           git config user.name 'ona-esports[bot]'
           git config user.email 'ona-esports[bot]@users.noreply.github.com'
-          git add data/state.json public/api/v1/matches.json
+          git add data/state.json data/notification-state.json public/api/v1/matches.json public/api/v1/teams.json public/api/v1/events.json public/api/v1/app-matches.json
           if ! git diff --cached --quiet; then
             git commit -m 'Actualització automàtica del marcador'
             git push
@@ -42,7 +57,7 @@ jobs:
           path: public
   deploy:
     needs: sync
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
