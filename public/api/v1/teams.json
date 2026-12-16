@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-16T16:38:02+00:00",
+  "source_updated_at": "2026-12-16T16:38:02+00:00",
+  "teams": [
+    {
+      "id": "chp_sfc_2026_27_senior_m_a",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Primera Catalana Masculina",
+      "season": "2026/27",
+      "senior": true,
+      "provider_ids": {
+        "hoqueihub": [
+          24341
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_senior_m_a",
+      "successor": null
+    },
+    {
+      "id": "chp_sfc_2026_27_senior_f_a",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Primera Catalana Femenina",
+      "season": "2026/27",
+      "senior": true,
+      "provider_ids": {
+        "hoqueihub": [
+          24377
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_senior_f_a",
+      "successor": null
+    },
+    {
+      "id": "chp_sfc_2026_27_senior_f_b",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Segona Catalana Femenina",
+      "season": "2026/27",
+      "senior": true,
+      "provider_ids": {
+        "hoqueihub": [
+          25323
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_senior_f_b",
+      "successor": null
+    },
+    {
+      "id": "chp_sfc_2026_27_senior_m_b",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Tercera Catalana Masculina",
+      "season": "2026/27",
+      "senior": true,
+      "provider_ids": {
+        "hoqueihub": [
+          25350
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_senior_m_b",
+      "successor": null
+    },
+    {
+      "id": "chp_sfc_2026_27_veterans",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Lliga Catalana de Veterans",
+      "season": "2026/27",
+      "senior": false,
+      "provider_ids": {
+        "hoqueihub": [
+          26660
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_veterans",
+      "successor": null
+    },
+    {
+      "id": "chp_sfc_2026_27_junior",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Júnior",
+      "season": "2026/27",
+      "senior": false,
+      "provider_ids": {
+        "hoqueihub": [
+          25431
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_junior",
+      "successor": null
+    },
+    {
+      "id": "chp_sfc_2026_27_juvenil_a",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Juvenil A",
+      "season": "2026/27",
+      "senior": false,
+      "provider_ids": {
+        "hoqueihub": [
+          25575
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_juvenil_a",
+      "successor": null
+    },
+    {
+      "id": "chp_sfc_2026_27_juvenil_b",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Juvenil B",
+      "season": "2026/27",
+      "senior": false,
+      "provider_ids": {
+        "hoqueihub": [
+          25562
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_juvenil_b",
+      "successor": null
+    },
+    {
+      "id": "chp_sfc_2026_27_fem17_a",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Fem17 A",
+      "season": "2026/27",
+      "senior": false,
+      "provider_ids": {
+        "hoqueihub": [
+          25834
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_fem17_a",
+      "successor": null
+    },
+    {
+      "id": "chp_sfc_2026_27_fem17_b",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Fem17 B",
+      "season": "2026/27",
+      "senior": false,
+      "provider_ids": {
+        "hoqueihub": [
+          25833
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_fem17_b",
+      "successor": null
+    },
+    {
+      "id": "chp_sfc_2026_27_alevi",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Aleví",
+      "season": "2026/27",
+      "senior": false,
+      "provider_ids": {
+        "hoqueihub": [
+          25643
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_alevi",
+      "successor": null
+    },
+    {
+      "id": "chp_sfc_2026_27_benjami_a",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Benjamí A",
+      "season": "2026/27",
+      "senior": false,
+      "provider_ids": {
+        "hoqueihub": [
+          26061
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_benjami_a",
+      "successor": null
+    },
+    {
+      "id": "chp_sfc_2026_27_benjami_b",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Benjamí B",
+      "season": "2026/27",
+      "senior": false,
+      "provider_ids": {
+        "hoqueihub": [
+          26046
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_benjami_b",
+      "successor": null
+    },
+    {
+      "id": "chp_sfc_2026_27_prebenjami_a",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Prebenjamí A",
+      "season": "2026/27",
+      "senior": false,
+      "provider_ids": {
+        "hoqueihub": [
+          26080
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_prebenjami_a",
+      "successor": null
+    },
+    {
+      "id": "chp_sfc_2026_27_prebenjami_b",
+      "club_id": "chp_sfc",
+      "club": "CHP Sant Feliu",
+      "sport": "Hoquei",
+      "label": "Prebenjamí B",
+      "season": "2026/27",
+      "senior": false,
+      "provider_ids": {
+        "hoqueihub": [
+          26141
+        ]
+      },
+      "topic": "equip_chp_sfc_2026_27_prebenjami_b",
+      "successor": null
+    }
+  ]
+}
