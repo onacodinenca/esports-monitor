@@ -7319,9 +7319,9 @@
     "hoqueihub": {
       "failures": 0,
       "standings_failures": 0,
-      "standings_last_success": "2026-12-20T15:44:24+00:00",
+      "standings_last_success": "2026-12-20T16:34:34+00:00",
       "status": "ok",
-      "last_success": "2026-12-20T15:44:24+00:00",
+      "last_success": "2026-12-20T16:34:34+00:00",
       "diagnostics": {
         "team_count": 15,
         "statuses": {
@@ -7343,9 +7343,19 @@
       "opened_at": "2026-12-16T16:38:02+00:00",
       "sent": false
     },
+    "late:hh:91469": {
+      "message": "Resultat pendent: CLUB PATÍ MALGRAT GRUP ESCOBAR – CHP Sant Feliu · Segona Catalana Femenina (SEGONA CATALANA FEMENINA).",
+      "opened_at": "2026-12-20T16:34:34+00:00",
+      "sent": false
+    },
     "late:hh:91788": {
       "message": "Resultat pendent: CHP Sant Feliu · Tercera Catalana Masculina – CEH SABADELL (TERCERA CATALANA MASCULINA).",
       "opened_at": "2026-12-16T16:38:02+00:00",
+      "sent": false
+    },
+    "late:hh:98540": {
+      "message": "Resultat pendent: HOQUEI PATINS TONA – CHP Sant Feliu · Benjamí B (BENJAMÍ BRONZE BARCELONA).",
+      "opened_at": "2026-12-20T16:34:34+00:00",
       "sent": false
     },
     "late:hh:93719": {
@@ -7586,7 +7596,7 @@
       "group_id": 7113
     }
   },
-  "last_run": "2026-12-20T15:44:24+00:00",
+  "last_run": "2026-12-20T16:34:34+00:00",
   "group_standings": {
     "hh-group:7034": {
       "id": "hh-group:7034",
