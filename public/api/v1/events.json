@@ -1,7 +1,675 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T21:53:16+00:00",
-  "source_updated_at": "2026-12-20T21:53:16+00:00",
-  "events": [],
+  "generated_at": "2026-12-21T07:33:26+00:00",
+  "source_updated_at": "2026-12-21T07:33:26+00:00",
+  "events": [
+    {
+      "id": "match_hh_93634:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_93634",
+      "team_ids": [
+        "chp_sfc_2026_27_juvenil_b"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_93634",
+        "provider_match_id": "hh:93634",
+        "team_ids": [
+          "chp_sfc_2026_27_juvenil_b"
+        ],
+        "start_at": "2026-12-13T11:15:00+01:00",
+        "status": "final",
+        "home": "CHP Sant Feliu · Juvenil B",
+        "away": "CLUB PATI TORDERA  B",
+        "home_score": 4,
+        "away_score": 3,
+        "sport": "Hoquei",
+        "competition": "JUVENIL OR",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/93634"
+      },
+      "previous_start_at": "2026-12-13T11:15:00+01:00"
+    },
+    {
+      "id": "match_hh_96855:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_96855",
+      "team_ids": [
+        "chp_sfc_2026_27_fem17_a"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_96855",
+        "provider_match_id": "hh:96855",
+        "team_ids": [
+          "chp_sfc_2026_27_fem17_a"
+        ],
+        "start_at": "2026-12-13T11:15:00+01:00",
+        "status": "final",
+        "home": "INNOAESTHETICS HC SANT JUST",
+        "away": "CHP Sant Feliu · Fem17 A",
+        "home_score": 1,
+        "away_score": 1,
+        "sport": "Hoquei",
+        "competition": "FEM 17 OR",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/96855"
+      },
+      "previous_start_at": "2026-12-13T11:15:00+01:00"
+    },
+    {
+      "id": "match_hh_93719:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_93719",
+      "team_ids": [
+        "chp_sfc_2026_27_juvenil_a"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_93719",
+        "provider_match_id": "hh:93719",
+        "team_ids": [
+          "chp_sfc_2026_27_juvenil_a"
+        ],
+        "start_at": "2026-12-13T12:45:00+01:00",
+        "status": "final",
+        "home": "CLUB D'ESPORTS VENDRELL B",
+        "away": "CHP Sant Feliu · Juvenil A",
+        "home_score": 3,
+        "away_score": 2,
+        "sport": "Hoquei",
+        "competition": "JUVENIL OR",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/93719"
+      },
+      "previous_start_at": "2026-12-13T12:45:00+01:00"
+    },
+    {
+      "id": "match_hh_92836:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_92836",
+      "team_ids": [
+        "chp_sfc_2026_27_junior"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_92836",
+        "provider_match_id": "hh:92836",
+        "team_ids": [
+          "chp_sfc_2026_27_junior"
+        ],
+        "start_at": "2026-12-13T12:45:00+01:00",
+        "status": "final",
+        "home": "CHP Sant Feliu · Júnior",
+        "away": "CLUB PATI CALAFELL",
+        "home_score": 3,
+        "away_score": 10,
+        "sport": "Hoquei",
+        "competition": "JÚNIOR OR",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/92836"
+      },
+      "previous_start_at": "2026-12-13T12:45:00+01:00"
+    },
+    {
+      "id": "match_hh_90133:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_90133",
+      "team_ids": [
+        "chp_sfc_2026_27_senior_f_a"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_90133",
+        "provider_match_id": "hh:90133",
+        "team_ids": [
+          "chp_sfc_2026_27_senior_f_a"
+        ],
+        "start_at": "2026-12-13T17:00:00+01:00",
+        "status": "final",
+        "home": "CHP Sant Feliu · Primera Catalana Femenina",
+        "away": "CLUB PATÍ VOLTREGÀ",
+        "home_score": 0,
+        "away_score": 8,
+        "sport": "Hoquei",
+        "competition": "PRIMERA CATALANA FEMENINA",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/90133"
+      },
+      "previous_start_at": "2026-12-13T17:00:00+01:00"
+    },
+    {
+      "id": "match_hh_91788:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_91788",
+      "team_ids": [
+        "chp_sfc_2026_27_senior_m_b"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_91788",
+        "provider_match_id": "hh:91788",
+        "team_ids": [
+          "chp_sfc_2026_27_senior_m_b"
+        ],
+        "start_at": "2026-12-13T18:45:00+01:00",
+        "status": "final",
+        "home": "CHP Sant Feliu · Tercera Catalana Masculina",
+        "away": "CEH SABADELL",
+        "home_score": 4,
+        "away_score": 1,
+        "sport": "Hoquei",
+        "competition": "TERCERA CATALANA MASCULINA",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/91788"
+      },
+      "previous_start_at": "2026-12-13T18:45:00+01:00"
+    },
+    {
+      "id": "match_hh_99142:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_99142",
+      "team_ids": [
+        "chp_sfc_2026_27_prebenjami_b"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_99142",
+        "provider_match_id": "hh:99142",
+        "team_ids": [
+          "chp_sfc_2026_27_prebenjami_b"
+        ],
+        "start_at": "2026-12-19T12:30:00+01:00",
+        "status": "final",
+        "home": "CHP Sant Feliu · Prebenjamí B",
+        "away": "CLUB PATÍ CENTELLES",
+        "home_score": 0,
+        "away_score": 4,
+        "sport": "Hoquei",
+        "competition": "PREBENJAMI BRONZE BARCELONA",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/99142"
+      },
+      "previous_start_at": "2026-12-19T17:15:00+01:00"
+    },
+    {
+      "id": "match_hh_96871:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_96871",
+      "team_ids": [
+        "chp_sfc_2026_27_fem17_a"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_96871",
+        "provider_match_id": "hh:96871",
+        "team_ids": [
+          "chp_sfc_2026_27_fem17_a"
+        ],
+        "start_at": "2026-12-19T13:30:00+01:00",
+        "status": "final",
+        "home": "CHP Sant Feliu · Fem17 A",
+        "away": "FENIE ENERGIA CERDANYOLA CCH A",
+        "home_score": 1,
+        "away_score": 3,
+        "sport": "Hoquei",
+        "competition": "FEM 17 OR",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/96871"
+      },
+      "previous_start_at": "2026-12-19T13:30:00+01:00"
+    },
+    {
+      "id": "match_hh_91469:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_91469",
+      "team_ids": [
+        "chp_sfc_2026_27_senior_f_b"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_91469",
+        "provider_match_id": "hh:91469",
+        "team_ids": [
+          "chp_sfc_2026_27_senior_f_b"
+        ],
+        "start_at": "2026-12-19T15:00:00+01:00",
+        "status": "final",
+        "home": "CLUB PATÍ MALGRAT GRUP ESCOBAR",
+        "away": "CHP Sant Feliu · Segona Catalana Femenina",
+        "home_score": 6,
+        "away_score": 3,
+        "sport": "Hoquei",
+        "competition": "SEGONA CATALANA FEMENINA",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/91469"
+      },
+      "previous_start_at": "2026-12-19T15:00:00+01:00"
+    },
+    {
+      "id": "match_hh_98540:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_98540",
+      "team_ids": [
+        "chp_sfc_2026_27_benjami_b"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_98540",
+        "provider_match_id": "hh:98540",
+        "team_ids": [
+          "chp_sfc_2026_27_benjami_b"
+        ],
+        "start_at": "2026-12-19T15:15:00+01:00",
+        "status": "final",
+        "home": "HOQUEI PATINS TONA",
+        "away": "CHP Sant Feliu · Benjamí B",
+        "home_score": 8,
+        "away_score": 6,
+        "sport": "Hoquei",
+        "competition": "BENJAMÍ BRONZE BARCELONA",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/98540"
+      },
+      "previous_start_at": "2026-12-19T15:15:00+01:00"
+    },
+    {
+      "id": "match_hh_91794:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_91794",
+      "team_ids": [
+        "chp_sfc_2026_27_senior_m_b"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_91794",
+        "provider_match_id": "hh:91794",
+        "team_ids": [
+          "chp_sfc_2026_27_senior_m_b"
+        ],
+        "start_at": "2026-12-19T17:30:00+01:00",
+        "status": "final",
+        "home": "CLUB PATÍ BREDA  A",
+        "away": "CHP Sant Feliu · Tercera Catalana Masculina",
+        "home_score": 3,
+        "away_score": 0,
+        "sport": "Hoquei",
+        "competition": "TERCERA CATALANA MASCULINA",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/91794"
+      },
+      "previous_start_at": "2026-12-19T17:30:00+01:00"
+    },
+    {
+      "id": "match_hh_93639:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_93639",
+      "team_ids": [
+        "chp_sfc_2026_27_juvenil_b"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_93639",
+        "provider_match_id": "hh:93639",
+        "team_ids": [
+          "chp_sfc_2026_27_juvenil_b"
+        ],
+        "start_at": "2026-12-19T18:45:00+01:00",
+        "status": "final",
+        "home": "CE ARENYS DE MUNT B",
+        "away": "CHP Sant Feliu · Juvenil B",
+        "home_score": 2,
+        "away_score": 8,
+        "sport": "Hoquei",
+        "competition": "JUVENIL OR",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/93639"
+      },
+      "previous_start_at": "2026-12-19T18:45:00+01:00"
+    },
+    {
+      "id": "match_hh_98749:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_98749",
+      "team_ids": [
+        "chp_sfc_2026_27_prebenjami_a"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_98749",
+        "provider_match_id": "hh:98749",
+        "team_ids": [
+          "chp_sfc_2026_27_prebenjami_a"
+        ],
+        "start_at": "2026-12-20T10:00:00+01:00",
+        "status": "final",
+        "home": "CHP Sant Feliu · Prebenjamí A",
+        "away": "IGUALADA HC A",
+        "home_score": 1,
+        "away_score": 4,
+        "sport": "Hoquei",
+        "competition": "PREBENJAMI OR BARCELONA",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/98749"
+      },
+      "previous_start_at": "2026-12-20T10:00:00+01:00"
+    },
+    {
+      "id": "match_hh_98624:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_98624",
+      "team_ids": [
+        "chp_sfc_2026_27_benjami_a"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_98624",
+        "provider_match_id": "hh:98624",
+        "team_ids": [
+          "chp_sfc_2026_27_benjami_a"
+        ],
+        "start_at": "2026-12-20T11:15:00+01:00",
+        "status": "final",
+        "home": "CHP Sant Feliu · Benjamí A",
+        "away": "CE CORNELLÀ",
+        "home_score": 3,
+        "away_score": 3,
+        "sport": "Hoquei",
+        "competition": "BENJAMÍ BRONZE BARCELONA",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/98624"
+      },
+      "previous_start_at": "2026-12-20T11:15:00+01:00"
+    },
+    {
+      "id": "match_hh_89735:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_89735",
+      "team_ids": [
+        "chp_sfc_2026_27_senior_m_a"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_89735",
+        "provider_match_id": "hh:89735",
+        "team_ids": [
+          "chp_sfc_2026_27_senior_m_a"
+        ],
+        "start_at": "2026-12-20T12:30:00+01:00",
+        "status": "final",
+        "home": "CLUB PATI VILAFRANCA AKO",
+        "away": "CHP Sant Feliu · Primera Catalana Masculina",
+        "home_score": 1,
+        "away_score": 4,
+        "sport": "Hoquei",
+        "competition": "PRIMERA CATALANA MASCULINA",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/89735"
+      },
+      "previous_start_at": "2026-12-20T12:30:00+01:00"
+    },
+    {
+      "id": "match_hh_96868:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_96868",
+      "team_ids": [
+        "chp_sfc_2026_27_fem17_b"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_96868",
+        "provider_match_id": "hh:96868",
+        "team_ids": [
+          "chp_sfc_2026_27_fem17_b"
+        ],
+        "start_at": "2026-12-20T12:45:00+01:00",
+        "status": "final",
+        "home": "CHP Sant Feliu · Fem17 B",
+        "away": "CLUB PATÍ RODA",
+        "home_score": 2,
+        "away_score": 1,
+        "sport": "Hoquei",
+        "competition": "FEM 17 OR",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/96868"
+      },
+      "previous_start_at": "2026-12-20T12:45:00+01:00"
+    },
+    {
+      "id": "match_hh_90137:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_90137",
+      "team_ids": [
+        "chp_sfc_2026_27_senior_f_a"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_90137",
+        "provider_match_id": "hh:90137",
+        "team_ids": [
+          "chp_sfc_2026_27_senior_f_a"
+        ],
+        "start_at": "2026-12-20T16:30:00+01:00",
+        "status": "final",
+        "home": "CLUB PATI VILAFRANCA AKO",
+        "away": "CHP Sant Feliu · Primera Catalana Femenina",
+        "home_score": 2,
+        "away_score": 2,
+        "sport": "Hoquei",
+        "competition": "PRIMERA CATALANA FEMENINA",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/90137"
+      },
+      "previous_start_at": "2026-12-20T16:30:00+01:00"
+    },
+    {
+      "id": "match_hh_95710:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_95710",
+      "team_ids": [
+        "chp_sfc_2026_27_alevi"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_95710",
+        "provider_match_id": "hh:95710",
+        "team_ids": [
+          "chp_sfc_2026_27_alevi"
+        ],
+        "start_at": "2026-12-20T16:30:00+01:00",
+        "status": "final",
+        "home": "CE ARENYS DE MUNT C",
+        "away": "CHP Sant Feliu · Aleví",
+        "home_score": 5,
+        "away_score": 2,
+        "sport": "Hoquei",
+        "competition": "ALEVÍ OR",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/95710"
+      },
+      "previous_start_at": "2026-12-20T16:30:00+01:00"
+    },
+    {
+      "id": "match_hh_93722:result_final:1",
+      "type": "result_final",
+      "match_id": "match_hh_93722",
+      "team_ids": [
+        "chp_sfc_2026_27_juvenil_a"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_93722",
+        "provider_match_id": "hh:93722",
+        "team_ids": [
+          "chp_sfc_2026_27_juvenil_a"
+        ],
+        "start_at": "2026-12-20T18:30:00+01:00",
+        "status": "final",
+        "home": "CHP Sant Feliu · Juvenil A",
+        "away": "GENERALI HC PALAU B",
+        "home_score": 2,
+        "away_score": 4,
+        "sport": "Hoquei",
+        "competition": "JUVENIL OR",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/93722"
+      },
+      "previous_start_at": "2026-12-20T18:30:00+01:00"
+    },
+    {
+      "id": "match_hh_89753:schedule_changed:1",
+      "type": "schedule_changed",
+      "match_id": "match_hh_89753",
+      "team_ids": [
+        "chp_sfc_2026_27_senior_m_a"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_89753",
+        "provider_match_id": "hh:89753",
+        "team_ids": [
+          "chp_sfc_2026_27_senior_m_a"
+        ],
+        "start_at": "2027-01-16T19:00:00+01:00",
+        "status": "scheduled",
+        "home": "AUTO VIGATANA PATÍ VIC",
+        "away": "CHP Sant Feliu · Primera Catalana Masculina",
+        "home_score": null,
+        "away_score": null,
+        "sport": "Hoquei",
+        "competition": "PRIMERA CATALANA MASCULINA",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/89753"
+      },
+      "previous_start_at": "2027-01-16T20:00:00+01:00"
+    },
+    {
+      "id": "match_hh_96890:schedule_changed:1",
+      "type": "schedule_changed",
+      "match_id": "match_hh_96890",
+      "team_ids": [
+        "chp_sfc_2026_27_fem17_a"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_96890",
+        "provider_match_id": "hh:96890",
+        "team_ids": [
+          "chp_sfc_2026_27_fem17_a"
+        ],
+        "start_at": "2027-01-17T11:00:00+01:00",
+        "status": "scheduled",
+        "home": "CHP Sant Feliu · Fem17 A",
+        "away": "CH MATARÓ",
+        "home_score": null,
+        "away_score": null,
+        "sport": "Hoquei",
+        "competition": "FEM 17 OR",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/96890"
+      },
+      "previous_start_at": "2027-01-17T11:15:00+01:00"
+    },
+    {
+      "id": "match_hh_91484:schedule_changed:1",
+      "type": "schedule_changed",
+      "match_id": "match_hh_91484",
+      "team_ids": [
+        "chp_sfc_2026_27_senior_f_b"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_91484",
+        "provider_match_id": "hh:91484",
+        "team_ids": [
+          "chp_sfc_2026_27_senior_f_b"
+        ],
+        "start_at": "2027-01-17T17:00:00+01:00",
+        "status": "scheduled",
+        "home": "FENIE ENERGIA CERDANYOLA CCH",
+        "away": "CHP Sant Feliu · Segona Catalana Femenina",
+        "home_score": null,
+        "away_score": null,
+        "sport": "Hoquei",
+        "competition": "SEGONA CATALANA FEMENINA",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/91484"
+      },
+      "previous_start_at": "2027-01-17T18:00:00+01:00"
+    },
+    {
+      "id": "match_hh_89833:schedule_changed:1",
+      "type": "schedule_changed",
+      "match_id": "match_hh_89833",
+      "team_ids": [
+        "chp_sfc_2026_27_senior_m_a"
+      ],
+      "version": 1,
+      "at": "2026-12-21T07:33:26+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_89833",
+        "provider_match_id": "hh:89833",
+        "team_ids": [
+          "chp_sfc_2026_27_senior_m_a"
+        ],
+        "start_at": "2027-03-19T20:45:00+01:00",
+        "status": "scheduled",
+        "home": "CP RIUDEBITLLES",
+        "away": "CHP Sant Feliu · Primera Catalana Masculina",
+        "home_score": null,
+        "away_score": null,
+        "sport": "Hoquei",
+        "competition": "PRIMERA CATALANA MASCULINA",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/89833"
+      },
+      "previous_start_at": "2027-03-20T19:45:00+01:00"
+    }
+  ],
   "retention_days": 14
 }
