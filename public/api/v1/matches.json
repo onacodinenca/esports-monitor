@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T17:50:46+00:00",
+  "generated_at": "2026-12-22T07:17:18+00:00",
   "timezone": "Europe/Madrid",
   "matches": [
     {
@@ -5130,6 +5130,34 @@
       }
     },
     {
+      "id": "hh:91492",
+      "sport": "Hoquei",
+      "club": "CHP Sant Feliu",
+      "competition": "SEGONA CATALANA FEMENINA",
+      "home": "CLUB PATI TORRELLES",
+      "away": "CHP Sant Feliu · Segona Catalana Femenina",
+      "local_side": "away",
+      "senior": true,
+      "start_at": "2027-01-24T13:00:00+01:00",
+      "expected_end_at": "2027-01-24T15:00:00+01:00",
+      "status": "scheduled",
+      "home_score": null,
+      "away_score": null,
+      "source": "hoqueihub",
+      "source_name": "Dades de la FECAPA a través d'HoqueiHub",
+      "source_url": "https://hoqueihub.cat/match/91492",
+      "venue": "PISTA TORRELLES",
+      "group": "2ª CATALANA FEMENINA GRUP A",
+      "group_id": 7043,
+      "matchday": 14,
+      "local_team_ids": [
+        25323
+      ],
+      "team_labels": {
+        "away": "Segona Catalana Femenina"
+      }
+    },
+    {
       "id": "hh:96898",
       "sport": "Hoquei",
       "club": "CHP Sant Feliu",
@@ -5155,34 +5183,6 @@
       ],
       "team_labels": {
         "away": "Fem17 A"
-      }
-    },
-    {
-      "id": "hh:96899",
-      "sport": "Hoquei",
-      "club": "CHP Sant Feliu",
-      "competition": "FEM 17 OR",
-      "home": "MOLLET HC B",
-      "away": "CHP Sant Feliu · Fem17 B",
-      "local_side": "away",
-      "senior": false,
-      "start_at": "2027-01-24T16:00:00+01:00",
-      "expected_end_at": "2027-01-24T18:00:00+01:00",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
-      "source": "hoqueihub",
-      "source_name": "Dades de la FECAPA a través d'HoqueiHub",
-      "source_url": "https://hoqueihub.cat/match/96899",
-      "venue": "PAVELLO MOLLET",
-      "group": "FEM 17 OR",
-      "group_id": 7113,
-      "matchday": 14,
-      "local_team_ids": [
-        25833
-      ],
-      "team_labels": {
-        "away": "Fem17 B"
       }
     },
     {
@@ -5214,31 +5214,31 @@
       }
     },
     {
-      "id": "hh:91492",
+      "id": "hh:96899",
       "sport": "Hoquei",
       "club": "CHP Sant Feliu",
-      "competition": "SEGONA CATALANA FEMENINA",
-      "home": "CLUB PATI TORRELLES",
-      "away": "CHP Sant Feliu · Segona Catalana Femenina",
+      "competition": "FEM 17 OR",
+      "home": "MOLLET HC B",
+      "away": "CHP Sant Feliu · Fem17 B",
       "local_side": "away",
-      "senior": true,
-      "start_at": "2027-01-24T20:00:00+01:00",
-      "expected_end_at": "2027-01-24T22:00:00+01:00",
+      "senior": false,
+      "start_at": "2027-01-24T18:30:00+01:00",
+      "expected_end_at": "2027-01-24T20:30:00+01:00",
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
       "source": "hoqueihub",
       "source_name": "Dades de la FECAPA a través d'HoqueiHub",
-      "source_url": "https://hoqueihub.cat/match/91492",
-      "venue": "PISTA TORRELLES",
-      "group": "2ª CATALANA FEMENINA GRUP A",
-      "group_id": 7043,
+      "source_url": "https://hoqueihub.cat/match/96899",
+      "venue": "PAVELLO MOLLET",
+      "group": "FEM 17 OR",
+      "group_id": 7113,
       "matchday": 14,
       "local_team_ids": [
-        25323
+        25833
       ],
       "team_labels": {
-        "away": "Segona Catalana Femenina"
+        "away": "Fem17 B"
       }
     },
     {
@@ -8402,28 +8402,28 @@
           "team": "CLUB PATI CALAFELL",
           "is_local": false,
           "position": 2,
-          "played": 6,
+          "played": 7,
           "won": 4,
-          "drawn": 1,
+          "drawn": 2,
           "lost": 1,
-          "goals_for": 33,
-          "goals_against": 22,
+          "goals_for": 39,
+          "goals_against": 28,
           "goal_difference": 11,
-          "points": 13
+          "points": 14
         },
         {
           "team_id": 26657,
           "team": "HCSENTMENAT",
           "is_local": false,
           "position": 3,
-          "played": 4,
+          "played": 5,
           "won": 3,
-          "drawn": 1,
+          "drawn": 2,
           "lost": 0,
-          "goals_for": 22,
-          "goals_against": 9,
+          "goals_for": 28,
+          "goals_against": 15,
           "goal_difference": 13,
-          "points": 10
+          "points": 11
         },
         {
           "team_id": 26660,
@@ -9699,6 +9699,6 @@
     }
   ],
   "source_updates": {
-    "hoqueihub": "2026-12-21T17:50:46+00:00"
+    "hoqueihub": "2026-12-22T07:17:18+00:00"
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-21T17:50:46+00:00",
-  "source_updated_at": "2026-12-21T17:50:46+00:00",
+  "generated_at": "2026-12-22T07:17:18+00:00",
+  "source_updated_at": "2026-12-22T07:17:18+00:00",
   "matches": [
     {
       "id": "hh:96513",
@@ -5863,6 +5863,38 @@
       ]
     },
     {
+      "id": "hh:91492",
+      "sport": "Hoquei",
+      "club": "CHP Sant Feliu",
+      "competition": "SEGONA CATALANA FEMENINA",
+      "home": "CLUB PATI TORRELLES",
+      "away": "CHP Sant Feliu · Segona Catalana Femenina",
+      "local_side": "away",
+      "senior": true,
+      "start_at": "2027-01-24T13:00:00+01:00",
+      "expected_end_at": "2027-01-24T15:00:00+01:00",
+      "status": "scheduled",
+      "home_score": null,
+      "away_score": null,
+      "source": "hoqueihub",
+      "source_name": "Dades de la FECAPA a través d'HoqueiHub",
+      "source_url": "https://hoqueihub.cat/match/91492",
+      "venue": "PISTA TORRELLES",
+      "group": "2ª CATALANA FEMENINA GRUP A",
+      "group_id": 7043,
+      "matchday": 14,
+      "local_team_ids": [
+        25323
+      ],
+      "team_labels": {
+        "away": "Segona Catalana Femenina"
+      },
+      "canonical_match_id": "match_hh_91492",
+      "canonical_team_ids": [
+        "chp_sfc_2026_27_senior_f_b"
+      ]
+    },
+    {
       "id": "hh:96898",
       "sport": "Hoquei",
       "club": "CHP Sant Feliu",
@@ -5892,38 +5924,6 @@
       "canonical_match_id": "match_hh_96898",
       "canonical_team_ids": [
         "chp_sfc_2026_27_fem17_a"
-      ]
-    },
-    {
-      "id": "hh:96899",
-      "sport": "Hoquei",
-      "club": "CHP Sant Feliu",
-      "competition": "FEM 17 OR",
-      "home": "MOLLET HC B",
-      "away": "CHP Sant Feliu · Fem17 B",
-      "local_side": "away",
-      "senior": false,
-      "start_at": "2027-01-24T16:00:00+01:00",
-      "expected_end_at": "2027-01-24T18:00:00+01:00",
-      "status": "scheduled",
-      "home_score": null,
-      "away_score": null,
-      "source": "hoqueihub",
-      "source_name": "Dades de la FECAPA a través d'HoqueiHub",
-      "source_url": "https://hoqueihub.cat/match/96899",
-      "venue": "PAVELLO MOLLET",
-      "group": "FEM 17 OR",
-      "group_id": 7113,
-      "matchday": 14,
-      "local_team_ids": [
-        25833
-      ],
-      "team_labels": {
-        "away": "Fem17 B"
-      },
-      "canonical_match_id": "match_hh_96899",
-      "canonical_team_ids": [
-        "chp_sfc_2026_27_fem17_b"
       ]
     },
     {
@@ -5959,35 +5959,35 @@
       ]
     },
     {
-      "id": "hh:91492",
+      "id": "hh:96899",
       "sport": "Hoquei",
       "club": "CHP Sant Feliu",
-      "competition": "SEGONA CATALANA FEMENINA",
-      "home": "CLUB PATI TORRELLES",
-      "away": "CHP Sant Feliu · Segona Catalana Femenina",
+      "competition": "FEM 17 OR",
+      "home": "MOLLET HC B",
+      "away": "CHP Sant Feliu · Fem17 B",
       "local_side": "away",
-      "senior": true,
-      "start_at": "2027-01-24T20:00:00+01:00",
-      "expected_end_at": "2027-01-24T22:00:00+01:00",
+      "senior": false,
+      "start_at": "2027-01-24T18:30:00+01:00",
+      "expected_end_at": "2027-01-24T20:30:00+01:00",
       "status": "scheduled",
       "home_score": null,
       "away_score": null,
       "source": "hoqueihub",
       "source_name": "Dades de la FECAPA a través d'HoqueiHub",
-      "source_url": "https://hoqueihub.cat/match/91492",
-      "venue": "PISTA TORRELLES",
-      "group": "2ª CATALANA FEMENINA GRUP A",
-      "group_id": 7043,
+      "source_url": "https://hoqueihub.cat/match/96899",
+      "venue": "PAVELLO MOLLET",
+      "group": "FEM 17 OR",
+      "group_id": 7113,
       "matchday": 14,
       "local_team_ids": [
-        25323
+        25833
       ],
       "team_labels": {
-        "away": "Segona Catalana Femenina"
+        "away": "Fem17 B"
       },
-      "canonical_match_id": "match_hh_91492",
+      "canonical_match_id": "match_hh_96899",
       "canonical_team_ids": [
-        "chp_sfc_2026_27_senior_f_b"
+        "chp_sfc_2026_27_fem17_b"
       ]
     },
     {

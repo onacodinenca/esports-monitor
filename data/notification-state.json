@@ -3702,14 +3702,14 @@
       }
     },
     "match_hh_96899": {
-      "revision": 0,
+      "revision": 1,
       "snapshot": {
         "id": "match_hh_96899",
         "provider_match_id": "hh:96899",
         "team_ids": [
           "chp_sfc_2026_27_fem17_b"
         ],
-        "start_at": "2027-01-24T16:00:00+01:00",
+        "start_at": "2027-01-24T18:30:00+01:00",
         "status": "scheduled",
         "home": "MOLLET HC B",
         "away": "CHP Sant Feliu · Fem17 B",
@@ -3742,14 +3742,14 @@
       }
     },
     "match_hh_91492": {
-      "revision": 0,
+      "revision": 1,
       "snapshot": {
         "id": "match_hh_91492",
         "provider_match_id": "hh:91492",
         "team_ids": [
           "chp_sfc_2026_27_senior_f_b"
         ],
-        "start_at": "2027-01-24T20:00:00+01:00",
+        "start_at": "2027-01-24T13:00:00+01:00",
         "status": "scheduled",
         "home": "CLUB PATI TORRELLES",
         "away": "CHP Sant Feliu · Segona Catalana Femenina",
@@ -5889,7 +5889,65 @@
         "source_url": "https://hoqueihub.cat/match/89833"
       },
       "previous_start_at": "2027-03-20T19:45:00+01:00"
+    },
+    {
+      "id": "match_hh_91492:schedule_changed:1",
+      "type": "schedule_changed",
+      "match_id": "match_hh_91492",
+      "team_ids": [
+        "chp_sfc_2026_27_senior_f_b"
+      ],
+      "version": 1,
+      "at": "2026-12-22T07:17:18+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_91492",
+        "provider_match_id": "hh:91492",
+        "team_ids": [
+          "chp_sfc_2026_27_senior_f_b"
+        ],
+        "start_at": "2027-01-24T13:00:00+01:00",
+        "status": "scheduled",
+        "home": "CLUB PATI TORRELLES",
+        "away": "CHP Sant Feliu · Segona Catalana Femenina",
+        "home_score": null,
+        "away_score": null,
+        "sport": "Hoquei",
+        "competition": "SEGONA CATALANA FEMENINA",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/91492"
+      },
+      "previous_start_at": "2027-01-24T20:00:00+01:00"
+    },
+    {
+      "id": "match_hh_96899:schedule_changed:1",
+      "type": "schedule_changed",
+      "match_id": "match_hh_96899",
+      "team_ids": [
+        "chp_sfc_2026_27_fem17_b"
+      ],
+      "version": 1,
+      "at": "2026-12-22T07:17:18+00:00",
+      "source": "hoqueihub",
+      "match": {
+        "id": "match_hh_96899",
+        "provider_match_id": "hh:96899",
+        "team_ids": [
+          "chp_sfc_2026_27_fem17_b"
+        ],
+        "start_at": "2027-01-24T18:30:00+01:00",
+        "status": "scheduled",
+        "home": "MOLLET HC B",
+        "away": "CHP Sant Feliu · Fem17 B",
+        "home_score": null,
+        "away_score": null,
+        "sport": "Hoquei",
+        "competition": "FEM 17 OR",
+        "source": "hoqueihub",
+        "source_url": "https://hoqueihub.cat/match/96899"
+      },
+      "previous_start_at": "2027-01-24T16:00:00+01:00"
     }
   ],
-  "last_success": "2026-12-21T17:50:46+00:00"
+  "last_success": "2026-12-22T07:17:18+00:00"
 }
