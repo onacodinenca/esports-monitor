@@ -7319,9 +7319,9 @@
     "hoqueihub": {
       "failures": 0,
       "standings_failures": 0,
-      "standings_last_success": "2026-12-26T10:15:43+00:00",
+      "standings_last_success": "2026-12-26T10:45:19+00:00",
       "status": "ok",
-      "last_success": "2026-12-26T10:15:43+00:00",
+      "last_success": "2026-12-26T10:45:19+00:00",
       "diagnostics": {
         "team_count": 15,
         "statuses": {
@@ -7556,7 +7556,7 @@
       "group_id": 7113
     }
   },
-  "last_run": "2026-12-26T10:15:43+00:00",
+  "last_run": "2026-12-26T10:45:19+00:00",
   "group_standings": {
     "hh-group:7034": {
       "id": "hh-group:7034",
